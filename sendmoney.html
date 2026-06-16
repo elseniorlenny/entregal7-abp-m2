@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enviar dinero</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- BOOTSTRAP JS -->
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <!-- ESTILOS PROPIOS -->
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+    <!-- JS PROPIO -->
+    <script defer src="./assets/js/sendmoney.js"></script>
+
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="./index.html">Alky-Wallet</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ms-auto">
+
+                    <a class="nav-link" href="./deposit.html">Depósitos</a>
+                    <a class="nav-link active" aria-current="page" href="./sendmoney.html">Transferencias</a>
+                    <a class="nav-link" href="./transactions.html">Movimientos</a>
+                    <a href="./login.html" class="btn btn-login ms-lg-3">Mi cuenta</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ENCABEZADO -->
+    <header class="pt-5 pb-3 mt-5">
+        <h1 class="text-primary text-capitalize text-center">
+            Realiza tus transferencias de forma segura
+        </h1>
+    </header>
+
+    <main class="container">
+
+        <section>
+
+            <div class="row justify-content-center">
+                <div class="col-12 col-sm-9 col-lg-7">
+                    <h2>Balance de cuenta $ <span id="balance">0</span></h2>
+                    <form id="formSendMoney">
+                        <div class="mb-3">
+                            <label for="buscarContacto" class="form-label">Buscar en la agenda de
+                                transferencias:</label>
+                            <input type="text" class="form-control" placeholder="Ingresa nombre contacto..."
+                                name="buscarContacto" id="buscarContacto">
+                        </div>
+                        <br>
+                        <div class="mb-3">
+                            <button type="button" id="btnAgregarContacto" class="btn btn-secondary">Agregar nuevo
+                                contacto</button>
+                        </div>
+
+                        <div id="contactoForm" class="mb-3 d-none">
+
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <label for="nombreContacto" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="nombreContacto">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="aliasContacto" class="form-label">Alias</label>
+                                    <input type="text" class="form-control" id="aliasContacto">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="numeroCuenta" class="form-label">Número de cuenta</label>
+                                    <input type="text" class="form-control" id="numeroCuenta">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="bancoContacto" class="form-label">Banco</label>
+                                    <input type="text" class="form-control" id="bancoContacto">
+                                </div>
+                            </div>
+
+                            <button type="button" id="btnGuardarContacto"
+                                class="btn btn-success btn-guardar-contacto mt-2">Guardar contacto</button>
+
+                        </div>
+                        <br>
+                        <div>
+                            <h2>Contactos registrados</h2>
+
+                            <div class="mb-3">
+                                <ul class="list-group" id="listaContactos">
+                                    <!-- AQUÍ SE CARGARÁN LOS elementos LI CON LOS DATOS DE LOS CONTACTOS -->
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="monto" class="form-label">Monto a transferir:</label>
+                            <input type="number" class="form-control" min="500" name="monto" id="monto"
+                                placeholder="Monto mínimo: 500">
+                        </div>
+
+                        <div class="mb-3">
+                            <input type="submit" class="btn btn-primary" value="Enviar dinero">
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+  <footer class="bg-dark text-light text-center fixed-bottom py-3">
+        <p class="mb-0">&copy; 2026 Fabián Ortiz Peña. Todos los derechos reservados.</p>
+    </footer>
+
+
+</body>
+
+</html>
